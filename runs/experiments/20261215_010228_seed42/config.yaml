@@ -1,0 +1,54 @@
+seed: 42
+map:
+  type: grid
+  size: 11
+drivers:
+  count: 12
+  capacity_kg: 120.0
+  speed_kmh: 30.0
+episode:
+  orders_min: 60
+  orders_max: 120
+  default: 90
+  max_steps: null
+orders:
+  weight_min_kg: 8.0
+  weight_max_kg: 35.0
+time:
+  tick_seconds: 60
+  ready_window:
+  - 0
+  - 80
+  due_window:
+  - 25
+  - 75
+road:
+  congestion_factor: 1.0
+  dynamic: false
+  edge_length_km: 1.0
+reward:
+  delivery: 12.0
+  deviation_per_km: 0.12
+  late_per_min: 0.25
+  reject: -6.0
+  invalid: -25.0
+rl:
+  algorithm: MaskablePPO
+  total_timesteps: 150000
+  seed: 42
+  policy: MlpPolicy
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  gamma: 0.99
+  ent_coef: 0.01
+eval:
+  episodes: 15
+  seeds:
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+paths:
+  runs_dir: runs

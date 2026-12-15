@@ -1,0 +1,10 @@
+gymnasium>=1.0
+stable-baselines3>=2.9
+sb3-contrib>=2.9
+torch>=2.8
+numpy>=2.0
+networkx>=3.0
+matplotlib>=3.8
+pandas>=2.0
+PyYAML>=6.0
+folium>=0.16
